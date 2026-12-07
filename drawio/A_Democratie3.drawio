@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
-    <mxGraphModel dx="1414" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="1127" dy="705" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -10,17 +10,17 @@
         <mxCell id="2wzKtcJVclqhE_87ff9M-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=20;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;fontStyle=0" value="&lt;font color=&quot;#000000&quot;&gt;Mise en cause de l&#39;impartialité du conseil constitutionnel&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="353" x="37" y="150" as="geometry" />
         </mxCell>
-        <mxCell id="pLacr6jm40vTQ3crLxfq-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=20;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;fontStyle=0" value="&lt;font color=&quot;#000000&quot;&gt;Restriction des subventions aux associations dites &quot;politisées&quot;&amp;nbsp;&lt;br&gt;(par ex: la ligne des droits de l&#39;homme)&lt;/font&gt;" vertex="1">
+        <mxCell id="pLacr6jm40vTQ3crLxfq-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=20;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;fontStyle=0" value="&lt;font color=&quot;#000000&quot;&gt;Restriction des subventions aux associations estimées &quot;politisées&quot;&amp;nbsp;&lt;br&gt;(par ex: la ligne des droits de l&#39;homme)&lt;/font&gt;" vertex="1">
           <mxGeometry height="90" width="353" x="37" y="260" as="geometry" />
         </mxCell>
         <mxCell id="pLacr6jm40vTQ3crLxfq-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=27;fontColor=#FFFF00;fillColor=#000000;roundedPerimeter=1;arcSize=50;" value="Justice" vertex="1">
           <mxGeometry height="40" width="139.74" x="10.000000000000002" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="pLacr6jm40vTQ3crLxfq-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=27;fontColor=#FFFF00;fillColor=#000000;roundedPerimeter=1;arcSize=50;" value="Associations" vertex="1">
-          <mxGeometry height="40" width="191.48" x="10.000000000000002" y="220" as="geometry" />
+        <mxCell id="pLacr6jm40vTQ3crLxfq-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=27;fontColor=#FFFF00;fillColor=#000000;roundedPerimeter=1;arcSize=50;" value="Associations-Syndicats" vertex="1">
+          <mxGeometry height="40" width="343" x="10" y="220" as="geometry" />
         </mxCell>
-        <mxCell id="pLacr6jm40vTQ3crLxfq-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=27;fontColor=#FFFF00;fillColor=#000000;roundedPerimeter=1;arcSize=50;" value="Presse" vertex="1">
-          <mxGeometry height="40" width="139.74" x="10.000000000000002" y="370" as="geometry" />
+        <mxCell id="pLacr6jm40vTQ3crLxfq-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=27;fontColor=#FFFF00;fillColor=#000000;roundedPerimeter=1;arcSize=50;" value="Médias d&#39;information" vertex="1">
+          <mxGeometry height="40" width="310" x="10" y="370" as="geometry" />
         </mxCell>
         <mxCell id="pLacr6jm40vTQ3crLxfq-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=18;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;fontStyle=0" value="&lt;font color=&quot;#000000&quot;&gt;Concentration des médias contrôlés par les milliardaires&lt;br&gt;&lt;br&gt;Privatisation radios et chaines TV&lt;br&gt;(rapport de la commission d&#39;enquete sur l&#39;audiovisuel public)&lt;/font&gt;" vertex="1">
           <mxGeometry height="140" width="343" x="37" y="410" as="geometry" />

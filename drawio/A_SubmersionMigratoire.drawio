@@ -1,0 +1,40 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
+    <mxGraphModel dx="1127" dy="705" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uoHnVejE6FWyuElAda5D-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=19;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;" value="L&#39;immigration clandestine = &lt;br&gt;&lt;b&gt;0.14%&lt;/b&gt; de la population" vertex="1">
+          <mxGeometry height="80" width="300" x="100" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="uoHnVejE6FWyuElAda5D-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=19;align=left;spacingLeft=2;strokeColor=none;" value="1 immigré sur 2 vient &lt;br&gt;&lt;b&gt;d&#39;Europe ou d&#39;Asie&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="100" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="uoHnVejE6FWyuElAda5D-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=19;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;" value="2 sur3 sont diplomés &lt;br&gt;et &lt;b&gt;travaillent&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="100" y="263" as="geometry" />
+        </mxCell>
+        <mxCell id="uoHnVejE6FWyuElAda5D-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=19;align=left;spacingLeft=2;strokeColor=none;" value="Le voile intégral concerne &lt;br&gt;&lt;b&gt;1 personne sur 33 000&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="100" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="A9-3Pgrco-g4MpPWeT41-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;align=center;verticalAlign=middle;rounded=0;fontColor=#FFFF00;fontSize=25;fontStyle=1;fontFamily=Helvetica;" value="ON VIT UNE SUBMERSION MIGRATOIRE" vertex="1">
+          <mxGeometry height="66" width="409" x="4" y="4" as="geometry" />
+        </mxCell>
+        <mxCell id="mxXmedL7WduVfsJH4mmP-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;" value="Sources : IFOR, INED, INSEE, Ministère de l&#39;intérieur" vertex="1">
+          <mxGeometry height="30" width="370" x="22" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="mxXmedL7WduVfsJH4mmP-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=33;" value="🛠️" vertex="1">
+          <mxGeometry height="66" width="90" x="10" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mxXmedL7WduVfsJH4mmP-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=33;" value="🔍" vertex="1">
+          <mxGeometry height="66" width="90" x="10" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="mxXmedL7WduVfsJH4mmP-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=33;" value="🚩" vertex="1">
+          <mxGeometry height="66" width="90" x="10" y="193" as="geometry" />
+        </mxCell>
+        <mxCell id="mxXmedL7WduVfsJH4mmP-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=33;" value="🔎" vertex="1">
+          <mxGeometry height="66" width="90" x="10" y="117" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
-    <mxGraphModel dx="1094" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="1127" dy="705" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -16,7 +16,7 @@
         <mxCell id="2wzKtcJVclqhE_87ff9M-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=18;align=left;spacingLeft=2;fontStyle=0;strokeColor=none;fillColor=#FFFF00;" value="Les institutions internationnales doivent être repensées pour éviter de subir la force, les guerres, de nouvelles alliances sont à créer" vertex="1">
           <mxGeometry height="80" width="370" x="4" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="dR7hDVe4fZWfi90xiOvn-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#000000;strokeColor=#6c8ebf;fontColor=#FFFF00;fontFamily=permanent marker;" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;&amp;nbsp;... ces problèmes non résolus sont complexes&lt;br&gt;Mais pourquoi choisir les plus inexpérimentés&lt;br&gt;pour faire face à ces questions ?&lt;/i&gt;&lt;/font&gt;" vertex="1">
+        <mxCell id="dR7hDVe4fZWfi90xiOvn-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#000000;strokeColor=#6c8ebf;fontColor=#FFFF00;fontFamily=permanent marker;" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;&amp;nbsp;... ces problèmes non résolus sont complexes&lt;br&gt;Mais annoncer des solutions simplises &lt;br&gt;c&#39;est avouer son incompétence&amp;nbsp;&lt;/i&gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="70" width="370" x="4" y="500" as="geometry" />
         </mxCell>
         <mxCell id="RXEiePi2EKQTZU7f1KIh-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=18;align=left;fillColor=#FFFF00;fontColor=#333333;strokeColor=none;spacingLeft=2;fontStyle=0" value="&lt;font color=&quot;#000000&quot;&gt;L&#39;énergie fossile encore présente aujourd&#39;hui va imposer une sobriété&lt;/font&gt;" vertex="1">
@@ -46,11 +46,8 @@
         <mxCell id="RXEiePi2EKQTZU7f1KIh-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=32;" value="⚠️" vertex="1">
           <mxGeometry height="40" width="40" x="360" y="410" as="geometry" />
         </mxCell>
-        <mxCell id="RXEiePi2EKQTZU7f1KIh-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=23;" value="⁉️" vertex="1">
-          <mxGeometry height="40" width="50" x="363" y="490" as="geometry" />
-        </mxCell>
         <mxCell id="RXEiePi2EKQTZU7f1KIh-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=23;" value="⁉️" vertex="1">
-          <mxGeometry height="40" width="50" x="363" y="530" as="geometry" />
+          <mxGeometry height="40" width="50" x="363" y="515" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
