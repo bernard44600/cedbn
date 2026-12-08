@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiches — composition A4</title>
+<title>Fiches — composition A4 recto/verso</title>
 <script src="https://viewer.diagrams.net/js/viewer-static.min.js" defer></script>
 <style>
   :root{
@@ -42,35 +42,71 @@
   .fiche.prise{outline:2px solid var(--accent);outline-offset:-2px}
   .fiche.prise .plus{background:#94a3b8}
 
-  /* ── planche A4 ── */
+  /* ── planches A4 (2 pages empilées) ── */
   .apercu{background:#e7ebef;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:hidden}
   .apercu .cadre{transform-origin:top left}
-  #page{width:297mm;height:210mm;background:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-        grid-template-rows:repeat(2,minmax(0,1fr));box-shadow:0 2px 10px rgba(0,0,0,.12)}
-  #page.format-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));}
-  .case{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
-        padding:var(--marge);border:.1mm solid #e3e7ea;cursor:pointer;background:#fff}
-  .case svg{width:100%;height:100%;display:block}
-
-  /* Ajout des !important pour écraser les styles en ligne du SVG injecté par JS */
-  #page.format-4 .case svg {
-    position: absolute !important;
-    width: calc(105mm - 2 * var(--marge)) !important;
-    height: calc(148.5mm - 2 * var(--marge)) !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) rotate(-90deg) !important;
+  #pages{display:flex;flex-direction:column;gap:14px}
+  #page1, #page2{
+    width:297mm;height:210mm;background:#fff;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+    position:relative;
+  }
+  #page1.format-4, #page2.format-4{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+  }
+  #page1 .badge-page, #page2 .badge-page{
+    position:absolute;left:4px;bottom:3px;font-size:10px;color:#64748b;
+    background:rgba(255,255,255,.85);padding:1px 6px;border-radius:3px;pointer-events:none;
+    z-index:2;
   }
 
-  .case.vide{background:repeating-linear-gradient(45deg,#fafbfc,#fafbfc 8px,#f2f5f7 8px,#f2f5f7 16px);color:#aab4bd}
+  .case{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+        padding:var(--marge);
+        border:.3mm dashed #94a3b8;   /* traits pointillés pour plier / découper */
+        cursor:pointer;background:#fff;
+        transition:background .12s;}
+  .case:hover{background:#f7fafc}
+  .case svg{width:100%;height:100%;display:block;transition:transform .25s}
+
+  /* rotation 180° */
+  .case.rot180 svg{transform:rotate(180deg) !important}
+
+  /* format 4/page : fiche A5 portrait tournée dans une case A5 paysage */
+  #page1.format-4 .case svg, #page2.format-4 .case svg{
+    position:absolute !important;
+    width:calc(105mm - 2 * var(--marge)) !important;
+    height:calc(148.5mm - 2 * var(--marge)) !important;
+    top:50% !important; left:50% !important;
+    transform:translate(-50%,-50%) rotate(-90deg) !important;
+  }
+  #page1.format-4 .case.rot180 svg, #page2.format-4 .case.rot180 svg{
+    transform:translate(-50%,-50%) rotate(90deg) !important;
+  }
+
+  .case.vide{
+    background:repeating-linear-gradient(45deg,#fafbfc,#fafbfc 8px,#f2f5f7 8px,#f2f5f7 16px);
+    color:#aab4bd;
+  }
   .case.vide::after{content:"+";font-size:28px;font-weight:300}
-  .case .num{position:absolute;left:2px;top:2px;font-size:10px;font-weight:600;color:#1f2933;background:rgba(255,255,255,.92);padding:2px 4px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .case.vide.cible{outline:2px solid var(--warn);outline-offset:-2px;background:#fff7ed}
+  .case.vide.cible::after{content:"🎯";font-size:22px}
+
+  .case .num{position:absolute;left:2px;top:2px;font-size:10px;font-weight:600;color:#1f2933;
+             background:rgba(255,255,255,.92);padding:2px 4px;border-radius:3px;
+             box-shadow:0 1px 3px rgba(0,0,0,.08);z-index:3}
   .case .retirer{position:absolute;right:2px;top:2px;border:none;background:rgba(0,0,0,.45);color:#fff;
-    width:18px;height:18px;border-radius:4px;font-size:11px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s}
-  .case:hover .retirer{opacity:1}
+    width:18px;height:18px;border-radius:4px;font-size:11px;line-height:1;cursor:pointer;
+    opacity:0;transition:opacity .12s;z-index:3}
   .case .remplacer{position:absolute;left:2px;bottom:2px;border:none;background:rgba(0,0,0,.45);color:#fff;
-    padding:1px 5px;border-radius:4px;font-size:10px;cursor:pointer;opacity:0;transition:opacity .12s}
-  .case:hover .remplacer{opacity:1}
+    padding:1px 5px;border-radius:4px;font-size:10px;cursor:pointer;opacity:0;transition:opacity .12s;z-index:3}
+  .case .tourner{position:absolute;right:2px;bottom:2px;border:none;background:rgba(0,0,0,.45);color:#fff;
+    width:20px;height:20px;border-radius:4px;font-size:12px;line-height:1;cursor:pointer;
+    opacity:0;transition:opacity .12s;z-index:3}
+  .case:hover .retirer, .case:hover .remplacer, .case:hover .tourner{opacity:1}
+  .case .tourner:hover{background:var(--accent)}
 
   /* ── sélecteur (modale) ── */
   #modale{position:fixed;inset:0;background:rgba(15,23,32,.55);display:none;z-index:50;padding:12px}
@@ -87,7 +123,6 @@
   #modale .pied-modale button:hover{background:#eef2f5}
   #modale .pied-modale select{flex:1;min-width:0;padding:6px 8px;font-size:.85rem;border:1px solid var(--line);
     border-radius:6px;background:#fff}
-  #modale .pied-modale .pos{font-size:.72rem;color:var(--muted);white-space:nowrap}
 
   #modale .grand{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;background:#fff;overflow:auto;position:relative}
   #modale .grand svg{max-width:100%;max-height:calc(100% - 50px)}
@@ -107,24 +142,30 @@
     padding:8px 14px;border-radius:6px;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90;max-width:92vw;text-align:center}
   #notif.on{opacity:1}
 
-  /* ── impression : seulement la planche ── */
-  @page{size:A4 landscape;margin:0}
-  /* aperçu niveaux de gris : montre ce que donnera une laser noir et blanc */
-  body.nb #page, body.nb #fiches .vue, body.nb #modale .grand{filter:grayscale(1) contrast(1.05)}
+  body.nb #pages, body.nb #fiches .vue, body.nb #modale .grand{filter:grayscale(1) contrast(1.05)}
   body.nb #btn-nb{background:#d97706;border-color:#d97706;color:#fff;font-weight:700}
 
+  /* ── impression : les 2 planches, une par page A4 paysage ── */
+  @page{size:A4 landscape;margin:0}
   @media print{
-    html,body{margin:0;padding:0;background:#fff;width:297mm;height:210mm;overflow:hidden}
-    /* sans ça le navigateur supprime les fonds et recolore les textes clairs */
-    #page, #page svg, #page svg *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    html,body{margin:0;padding:0;background:#fff;overflow:visible}
+    #page1, #page2, #page1 svg, #page2 svg, #page1 svg *, #page2 svg *{
+      -webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
     header, main > *:not(.apercu), #modale, #notif, #info-bulle{display:none !important}
     main{padding:0;margin:0;max-width:none}
     .apercu{padding:0;border:none;background:#fff;overflow:visible;height:auto !important}
     .apercu .cadre{transform:none !important;width:auto !important;height:auto !important}
-    #page{width:297mm;height:210mm;box-shadow:none;page-break-inside:avoid;break-inside:avoid}
-    .case{border:none}
+    #pages{display:block;gap:0}
+    #page1, #page2{
+      width:297mm;height:210mm;box-shadow:none;
+      page-break-inside:avoid;break-inside:avoid;
+    }
+    #page1{page-break-after:always;break-after:page}
+    #page2{page-break-before:always;break-before:page}
+    .case{border:.3mm dashed #64748b}  /* garde les pointillés à l'impression */
     .case.vide{background:#fff}
-    .case.vide::after,.case .num,.case .retirer,.case .remplacer{display:none !important}
+    .case.vide::after,.case .num,.case .retirer,.case .remplacer,.case .tourner{display:none !important}
+    .badge-page{display:none !important}
   }
   @media (max-width:640px){
     #fiches{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
@@ -137,7 +178,7 @@
 <body>
 
 <header>
-  <h1>🗂️ Fiches — composition A4</h1>
+  <h1>🗂️ Fiches — composition A4 recto/verso</h1>
   <button id="btn-info" class="info" title="À propos de ce document" aria-label="Informations">?</button>
   <div class="actus">
     <button id="btn-actualiser" title="Forcer le rechargement des fiches (contourne le cache)">↻ Actualiser</button>
@@ -146,7 +187,7 @@
     <button id="btn-vider">Vider la planche</button>
     <button id="btn-lien">Lien de la sélection</button>
     <button id="btn-nb" title="Aperçu en niveaux de gris (comme une imprimante noir et blanc)">N&amp;B</button>
-    <button id="btn-imprimer" class="plein">🖨️ Imprimer / PDF</button>
+    <button id="btn-imprimer" class="plein">🖨️ Imprimer / PDF (recto-verso)</button>
   </div>
 </header>
 
@@ -154,11 +195,16 @@
   <h2>Fiches disponibles <span id="compte"></span></h2>
   <div id="fiches"><p style="color:#6b7280">Chargement de la liste…</p></div>
   <p class="legende"><b>⬇</b> télécharge le fichier <code>.drawio</code> · <b>✎</b> l'ouvre dans l'éditeur
-     diagrams.net (enregistrement : <b>Fichier → Enregistrer sous → Appareil</b>) · <b>+</b> l'ajoute à la planche</p>
+     diagrams.net · <b>+</b> l'ajoute à la planche</p>
 
-  <h2 id="titre-planche">Planche A4 (8 fiches, 4 × 2)</h2>
+  <h2 id="titre-planche">Planches A4 — 2 pages (recto / verso)</h2>
   <div class="apercu">
-    <div class="cadre"><div id="page"></div></div>
+    <div class="cadre">
+      <div id="pages">
+        <div id="page1"><span class="badge-page">Page 1 — recto</span></div>
+        <div id="page2"><span class="badge-page">Page 2 — verso</span></div>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -186,44 +232,55 @@
 (function(){
   'use strict';
 
-  let NB_CASES = 8;
+  const PAR_PAGE = 8;
+  const NB_PAGES  = 2;
+  let NB_CASES = PAR_PAGE * NB_PAGES;
   let FICHES = [];
   const SVG_CACHE = new Map();
   const XML_CACHE = new Map();
-  let CHOIX = new Array(NB_CASES).fill(null);
+  let CHOIX = new Array(NB_CASES).fill(null);   // {slug} ou null
   let caseCourante = null;
+  const ROT = new Array(NB_CASES).fill(false);
 
   const $ = (s) => document.querySelector(s);
   const notif = (m) => { const n=$('#notif'); n.textContent=m; n.className='on'; clearTimeout(n._t);
                          n._t=setTimeout(()=>n.className='',2600); };
   const esc = (s)=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-  // ─────────── format (4 ou 8) ───────────
+  // ─────────── actualiser ───────────
   $('#btn-actualiser').onclick = () => {
     const u = new URL(location.href);
-    u.searchParams.set('maj', Date.now());      // URL neuve → rien n'est servi depuis le cache
-    const sel = CHOIX.filter(Boolean);
+    u.searchParams.set('maj', Date.now());
+    const sel = CHOIX.map(c => c ? (ROT[CHOIX.indexOf(c)] ? c.slug + '.r' : c.slug) : '');
+    // compacte les blancs de fin pour éviter des virgules inutiles
+    while (sel.length && sel[sel.length-1] === '') sel.pop();
     if (sel.length) u.searchParams.set('f', sel.join(',')); else u.searchParams.delete('f');
     location.replace(u.href);
   };
 
+  // ─────────── format ───────────
   $('#btn-format').onclick = () => {
-    if (NB_CASES === 8) {
-      NB_CASES = 4;
+    if (NB_CASES === PAR_PAGE * NB_PAGES) {
+      NB_CASES = (PAR_PAGE/2) * NB_PAGES;
       $('#btn-format').textContent = 'Format: 4/page';
-      $('#page').classList.add('format-4');
-      $('#titre-planche').textContent = 'Planche A4 (4 fiches, 2 × 2)';
-      CHOIX = CHOIX.slice(0, 4);
+      $('#page1').classList.add('format-4');
+      $('#page2').classList.add('format-4');
+      $('#titre-planche').textContent = 'Planches A4 — 2 pages (4 fiches par page)';
+      CHOIX = CHOIX.slice(0, NB_CASES);
     } else {
-      NB_CASES = 8;
+      NB_CASES = PAR_PAGE * NB_PAGES;
       $('#btn-format').textContent = 'Format: 8/page';
-      $('#page').classList.remove('format-4');
-      $('#titre-planche').textContent = 'Planche A4 (8 fiches, 4 × 2)';
-      while(CHOIX.length < 8) CHOIX.push(null);
+      $('#page1').classList.remove('format-4');
+      $('#page2').classList.remove('format-4');
+      $('#titre-planche').textContent = 'Planches A4 — 2 pages (recto / verso)';
+      while(CHOIX.length < NB_CASES) CHOIX.push(null);
     }
+    ROT.length = NB_CASES;
+    while (ROT.length < NB_CASES) ROT.push(false);
     dessinerPlanche(); majEtatGalerie(); majUrl();
   };
 
+  // ─────────── marges ───────────
   const MARGES = [5, 8, 10, 0, 3];
   let idxMarge = 0;
   $('#btn-marge').onclick = () => {
@@ -231,6 +288,7 @@
     const m = MARGES[idxMarge];
     document.documentElement.style.setProperty('--marge', m + 'mm');
     $('#btn-marge').textContent = `Marge: ${m} mm`;
+    ajusterEchelle();
   };
 
   // ─────────── liste des fiches ───────────
@@ -268,7 +326,7 @@
     return [];
   }
 
-  // ─────────── rendu d'une fiche via le viewer drawio ───────────
+  // ─────────── rendu via le viewer drawio ───────────
   const _attente = [];
   let _actifs = 0;
   const PARALLELE = 1;
@@ -289,12 +347,10 @@
     }
   }
 
-  const SHAS = {};                      // slug → sha court du fichier (anti-cache)
+  const SHAS = {};
 
   async function xmlDe(slug) {
     if (XML_CACHE.has(slug)) return XML_CACHE.get(slug);
-    // ?v=<sha> : l'URL change dès que le fichier change → aucun cache périmé.
-    // no-cache : revalidation (ETag) quand le sha n'est pas connu.
     const v = SHAS[slug] ? '?v=' + SHAS[slug] : '';
     const r = await fetch(`drawio/${slug}.drawio${v}`, {cache:'no-cache'});
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -367,45 +423,74 @@
         const v = el.querySelector('.vue');
         const att = v && v.querySelector('.attente');
         if (att) att.remove();
-      }).catch(err => {
+      }).catch(() => {
         el.querySelector('.vue').innerHTML = '<span class="attente">⚠ illisible</span>';
       });
     });
     majEtatGalerie();
   }
 
-  // ─────────── planche A4 ───────────
+  // ─────────── planche ───────────
+  function pageDe(i){ return i < PAR_PAGE ? $('#page1') : $('#page2'); }
+
   function dessinerPlanche() {
-    const p = $('#page');
-    p.innerHTML = '';
+    ['#page1','#page2'].forEach(sel => {
+      const p = $(sel);
+      [...p.querySelectorAll('.case')].forEach(c => c.remove());
+    });
+
     for (let i = 0; i < NB_CASES; i++) {
       const c = document.createElement('div');
-      c.className = 'case' + (CHOIX[i] ? '' : ' vide');
+      const occupe = CHOIX[i] && CHOIX[i].slug;
+      c.className = 'case' + (occupe ? '' : ' vide') + (ROT[i] ? ' rot180' : '');
+      if (!occupe && caseCourante === i) c.classList.add('cible');
       c.dataset.i = i;
-      if (CHOIX[i]) {
-        const svg = SVG_CACHE.get(CHOIX[i]);
+
+      if (occupe) {
+        const slug = CHOIX[i].slug;
+        const svg = SVG_CACHE.get(slug);
         if (svg) c.appendChild(svg.cloneNode(true));
-        else c.innerHTML = '<span style="font-size:11px;color:#94a3b8">' + esc(CHOIX[i]) + '</span>';
-        c.innerHTML += `<button class="retirer" title="Retirer">✕</button>
-                        <button class="remplacer" title="Remplacer">↻</button>
-                        <span class="num">${i+1} · ${esc(CHOIX[i])}</span>`;
-        c.querySelector('.retirer').onclick = (e) => { e.stopPropagation(); CHOIX[i] = null; dessinerPlanche(); majEtatGalerie(); majUrl(); };
-        c.querySelector('.remplacer').onclick = (e) => { e.stopPropagation(); ouvrirApercu(CHOIX[i], i); };
+        else c.innerHTML = '<span style="font-size:11px;color:#94a3b8">' + esc(slug) + '</span>';
+
+        c.insertAdjacentHTML('beforeend',
+          `<button class="retirer" title="Retirer">✕</button>
+           <button class="remplacer" title="Remplacer">↻</button>
+           <button class="tourner" title="Tourner 180°">⟲</button>
+           <span class="num">${i+1} · ${esc(slug)}</span>`);
+        c.querySelector('.retirer').onclick = (e) => {
+          e.stopPropagation();
+          CHOIX[i] = null; ROT[i] = false;
+          dessinerPlanche(); majEtatGalerie(); majUrl();
+        };
+        c.querySelector('.remplacer').onclick = (e) => {
+          e.stopPropagation(); ouvrirApercu(slug, i);
+        };
+        c.querySelector('.tourner').onclick = (e) => {
+          e.stopPropagation();
+          ROT[i] = !ROT[i];
+          c.classList.toggle('rot180', ROT[i]);
+          majUrl();
+        };
       } else {
         c.innerHTML = `<span class="num">${i+1}</span>`;
+        c.onclick = () => {
+          if (caseCourante === i) caseCourante = null;
+          else caseCourante = i;
+          dessinerPlanche();
+          if (caseCourante === i) notif(`Destination mémorisée : case ${i+1}.`);
+        };
       }
-      c.onclick = () => { if (!CHOIX[i]) ouvrirApercu(null, i); };
-      p.appendChild(c);
+      pageDe(i).appendChild(c);
     }
     ajusterEchelle();
     appliquerAuCadre();
   }
 
   function appliquerAuCadre() {
-    document.querySelectorAll('#page .case').forEach(c => {
-      const i = +c.dataset.i; const slug = CHOIX[i];
-      if (!slug) return;
-      const svg = SVG_CACHE.get(slug);
+    document.querySelectorAll('#page1 .case, #page2 .case').forEach(c => {
+      const i = +c.dataset.i;
+      if (!CHOIX[i] || !CHOIX[i].slug) return;
+      const svg = SVG_CACHE.get(CHOIX[i].slug);
       if (!svg) return;
       if (c.querySelector('svg')) return;
       c.insertBefore(svg.cloneNode(true), c.firstChild);
@@ -413,27 +498,49 @@
   }
 
   function ajouter(slug) {
-    const dejaPris = CHOIX.includes(slug);
+    const dejaPris = CHOIX.some(c => c && c.slug === slug);
     if (dejaPris) { notif('Cette fiche est déjà dans la planche.'); return; }
-    const libre = CHOIX.indexOf(null);
+    if (caseCourante !== null && !CHOIX[caseCourante]) {
+      placer(slug, caseCourante);
+      return;
+    }
+    const libre = CHOIX.findIndex(c => !c);
     if (libre < 0) { notif(`Planche complète (${NB_CASES} fiches) — retirez-en une.`); return; }
+    placer(slug, libre);
+  }
+
+  function placer(slug, i) {
     if (!SVG_CACHE.has(slug)) {
-      enFile(slug, document.createElement('div')).then(() => { CHOIX[libre]=slug; dessinerPlanche(); majEtatGalerie(); majUrl(); })
+      enFile(slug, document.createElement('div'))
+        .then(() => { CHOIX[i] = {slug}; if (caseCourante === i) caseCourante = null;
+                       dessinerPlanche(); majEtatGalerie(); majUrl(); })
         .catch(()=>notif('Impossible de charger cette fiche.'));
       return;
     }
-    CHOIX[libre] = slug;
+    CHOIX[i] = {slug};
+    if (caseCourante === i) caseCourante = null;
     dessinerPlanche(); majEtatGalerie(); majUrl();
   }
 
   function majEtatGalerie() {
     document.querySelectorAll('.fiche').forEach(el => {
-      el.classList.toggle('prise', CHOIX.includes(el.dataset.slug));
+      el.classList.toggle('prise', CHOIX.some(c => c && c.slug === el.dataset.slug));
     });
   }
 
+  // ─────────── URL ───────────
+  // Format : ?f=slug1,slug2.r,,slug3.r  (positions vides = virgules consécutives)
+  // suffixe ".r" = fiche tournée de 180°
   function majUrl() {
-    const sel = CHOIX.filter(Boolean);
+    const parts = [];
+    let lastNonVide = -1;
+    for (let i = 0; i < NB_CASES; i++) {
+      const c = CHOIX[i];
+      if (c) { parts.push(c.slug + (ROT[i] ? '.r' : '')); lastNonVide = i; }
+      else parts.push('');
+    }
+    // ne garde que jusqu'au dernier non-vide
+    const sel = parts.slice(0, lastNonVide + 1);
     const u = new URL(location.href);
     if (sel.length) u.searchParams.set('f', sel.join(',')); else u.searchParams.delete('f');
     history.replaceState(null, '', u);
@@ -442,8 +549,18 @@
   function lireUrl() {
     const p = new URL(location.href).searchParams.get('f');
     if (!p) return;
-    p.split(',').map(s=>s.trim()).filter(Boolean).slice(0, NB_CASES)
-     .forEach((slug, i) => { if (FICHES.some(f => f.slug === slug)) CHOIX[i] = slug; });
+    // split en conservant les positions vides (jusqu'à NB_CASES max)
+    const tokens = p.split(',');
+    tokens.slice(0, NB_CASES).forEach((tok, i) => {
+      let t = (tok || '').trim();
+      if (!t) return;
+      let rot = false;
+      if (/\.r$/i.test(t)) { rot = true; t = t.replace(/\.r$/i, ''); }
+      if (FICHES.some(f => f.slug === t)) {
+        CHOIX[i] = {slug: t};
+        ROT[i] = rot;
+      }
+    });
   }
 
   function ajusterEchelle() {
@@ -455,18 +572,18 @@
     const k = Math.min(1, dispo / largeurPage);
     cadre.style.transform = `scale(${k})`;
     cadre.style.width = largeurPage + 'px';
-    cadre.style.height = (793.7) + 'px';
-    zone.style.height = (793.7 * k + 16) + 'px';
+    cadre.style.height = (793.7 * 2 + 14) + 'px';
+    zone.style.height = ((793.7 * 2 + 14) * k + 16) + 'px';
   }
   window.addEventListener('resize', ajusterEchelle);
 
-  // ─────────── modale (aperçu / focus) ───────────
-  let indexCourant = 0;   // position dans FICHES (ordre alphabétique)
+  // ─────────── modale ───────────
+  let indexCourant = 0;
 
   function remplirListe() {
     const sel = $('#mod-select');
     sel.innerHTML = '';
-    FICHES.forEach((f, i) => {
+    FICHES.forEach((f) => {
       const o = document.createElement('option');
       o.value = f.slug;
       o.textContent = f.nom;
@@ -493,27 +610,32 @@
     grand.innerHTML = '<span style="color:#9aa5ae;font-size:.85rem">Rendu en cours…</span>';
     enFile(slug, document.createElement('div')).then(svg => {
       svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-      svg.style.maxWidth='100%'; svg.style.maxHeight='calc(100% - 50px)'; svg.style.width='auto'; svg.style.height='auto';
+      svg.style.maxWidth='100%'; svg.style.maxHeight='calc(100% - 50px)';
+      svg.style.width='auto'; svg.style.height='auto';
       grand.innerHTML = '';
       grand.appendChild(svg);
 
       const b = document.createElement('button');
       b.className = 'ajout-focus';
-      b.textContent = caseCourante !== null ? '➕ Placer dans la case ' + (caseCourante+1) : '➕ Ajouter à la planche';
+      b.textContent = caseCourante !== null
+        ? '➕ Placer dans la case ' + (caseCourante+1)
+        : '➕ Ajouter à la planche';
       b.onclick = () => choisir(slug);
       grand.appendChild(b);
     }).catch((err) => {
       const msg = String(err && err.message || err);
       grand.innerHTML = '<span style="color:#b45309;font-size:.85rem;text-align:center">' +
-        (msg.includes('404') ? 'Fichier introuvable (renommé ou supprimé ?).' : 'Impossible de rendre cette fiche.') +
-        '<br><small>Cliquez sur <b>↻ Actualiser</b> pour relire la liste des fiches.</small></span>';
+        (msg.includes('404') ? 'Fichier introuvable.' : 'Impossible de rendre cette fiche.') +
+        '<br><small>Cliquez sur <b>↻ Actualiser</b> pour relire la liste.</small></span>';
     });
   }
 
   function ouvrirApercu(slug, cible) {
-    caseCourante = cible;
+    if (cible !== null && cible !== undefined) caseCourante = cible;
     $('#modale').classList.add('on');
-    $('#modale-titre').textContent = cible !== null ? 'Choisir pour la case ' + (cible+1) : 'Aperçu et sélection';
+    $('#modale-titre').textContent = cible !== null
+      ? 'Choisir pour la case ' + (cible+1)
+      : (caseCourante !== null ? 'Choisir (destination : case ' + (caseCourante+1) + ')' : 'Aperçu et sélection');
     remplirListe();
     const grand = $('#modale-apercu');
     if (!slug) {
@@ -539,11 +661,9 @@
       }
       return;
     }
-
-    CHOIX[caseCourante] = slug;
+    placer(slug, caseCourante);
     caseCourante = null;
     fermerModale();
-    dessinerPlanche(); majEtatGalerie(); majUrl();
   }
 
   function fermerModale() { $('#modale').classList.remove('on'); }
@@ -573,8 +693,14 @@
     notif(actif ? 'Aperçu niveaux de gris (aussi à l\'impression)' : 'Aperçu couleurs');
   };
 
-  $('#btn-imprimer').onclick = () => { if (!CHOIX.some(Boolean)) { notif('La planche est vide.'); return; } window.print(); };
-  $('#btn-vider').onclick = () => { CHOIX.fill(null); dessinerPlanche(); majEtatGalerie(); majUrl(); };
+  $('#btn-imprimer').onclick = () => {
+    if (!CHOIX.some(Boolean)) { notif('La planche est vide.'); return; }
+    window.print();
+  };
+  $('#btn-vider').onclick = () => {
+    CHOIX.fill(null); ROT.fill(false); caseCourante = null;
+    dessinerPlanche(); majEtatGalerie(); majUrl();
+  };
   $('#btn-lien').onclick = async () => {
     try { await navigator.clipboard.writeText(location.href); notif('Lien copié : ' + location.href); }
     catch(e) { notif(location.href); }
@@ -583,16 +709,15 @@
   // ─────────── démarrage ───────────
   window.addEventListener('load', async () => {
     if (!window.GraphViewer) {
-      $('#fiches').innerHTML = '<p style="color:#b45309">Le moteur de rendu drawio n\'a pas pu être chargé. Vérifiez la connexion.</p>';
+      $('#fiches').innerHTML = '<p style="color:#b45309">Le moteur de rendu drawio n\'a pas pu être chargé.</p>';
       return;
     }
     FICHES = await chargerListe();
-    // ordre alphabétique partout (galerie, liste déroulante, flèches)
     FICHES.sort((a, b) => a.nom.localeCompare(b.nom, 'fr', {numeric: true, sensitivity: 'base'}));
     lireUrl();
     dessinerGalerie();
     dessinerPlanche();
-    const aRendre = [...new Set(CHOIX.filter(Boolean))].filter(s => !SVG_CACHE.has(s));
+    const aRendre = [...new Set(CHOIX.filter(Boolean).map(c=>c.slug))].filter(s => !SVG_CACHE.has(s));
     for (const s of aRendre) { try { await enFile(s, document.createElement('div')); } catch(e) {} }
     if (aRendre.length) dessinerPlanche();
   });
