@@ -1,10 +1,10 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="J5p6Mt3v1SuXNy9PViS8">
-    <mxGraphModel dx="1127" dy="705" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="1094" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2wzKtcJVclqhE_87ff9M-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=20;fillColor=#000000;strokeColor=#001DBC;fontColor=#FFF2CC;gradientColor=none;gradientDirection=north;shadow=1;glass=0;multiple=0;fontFamily=Tahoma;labelBackgroundColor=none;arcSize=27;" value="&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 36px; color: rgb(255, 255, 0);&quot; face=&quot;Helvetica&quot;&gt;&lt;b&gt;LOGEMENT&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;/font&gt;&lt;span style=&quot;font-family: Helvetica; font-size: 15px;&quot;&gt;Un droit essentiel a protéger&lt;/span&gt;" vertex="1">
+        <mxCell id="2wzKtcJVclqhE_87ff9M-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=20;fillColor=#000000;strokeColor=#001DBC;fontColor=#FFFF66;gradientColor=none;gradientDirection=north;shadow=1;glass=0;multiple=0;fontFamily=Tahoma;labelBackgroundColor=none;arcSize=27;" value="&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 38px;&quot; face=&quot;Helvetica&quot;&gt;&lt;b style=&quot;&quot;&gt;LOGEMENT&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;/font&gt;&lt;span style=&quot;font-family: Helvetica;&quot;&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;&lt;i style=&quot;&quot;&gt;Un droit essentiel a protéger&lt;/i&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="70" width="396" x="4" y="4" as="geometry" />
         </mxCell>
         <mxCell id="2wzKtcJVclqhE_87ff9M-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=18;align=left;spacingLeft=2;fontStyle=0;strokeColor=none;fillColor=#FFFF00;" value="​​Le manque de logements touche d&#39;abord les ménages modestes, les jeunes, les familles et les personnes seules." vertex="1">
